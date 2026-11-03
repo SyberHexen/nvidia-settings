@@ -531,12 +531,21 @@ static void probe_opengl(char **skip, int nskip)
                     (const char *) get_string(GL_SHADING_LANGUAGE_VERSION_);
 
                 if (r && v) {
+                    char glsl[32] = "";
+
+                    /* Keep only the version number: NVIDIA reports
+                     * "4.60 NVIDIA", repeating the vendor that is already
+                     * part of GL_VERSION. */
+                    if (g) {
+                        snprintf(glsl, sizeof(glsl), "%.*s",
+                                 (int) strcspn(g, " "), g);
+                    }
                     seen[nseen++] = strdup(key);
                     printf("gl");
                     field(file);
                     field(r);
                     field(v);
-                    field(g);
+                    field(glsl);
                     putchar('\n');
                 }
                 make_current(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE,
