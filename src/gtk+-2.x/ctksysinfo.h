@@ -22,19 +22,25 @@
 #define __CTK_SYSINFO_H__
 
 #include <gtk/gtk.h>
+#include <X11/Xlib.h>
 
 G_BEGIN_DECLS
 
 /*
- * Append the "Vulkan Information" and (when an amdgpu GPU is present)
- * "AMD Driver Information" sections to the System Information page.
- * Sets *have_vulkan / *have_amd to whether each section was added.
+ * Add the "Vulkan Information", "OpenGL Information" and (when an amdgpu GPU
+ * is present) "AMD Driver Information" sections to the System Information
+ * page 'page', in 'vbox'.  The GPUs are queried by a child process when the
+ * page is shown.  Nothing is added when 'ctrl_dpy' (the controlled X
+ * display, or NULL) is on another machine.  Sets each *have_* flag to
+ * whether its section may appear.
  */
-void ctk_sysinfo_add_sections(GtkWidget *vbox, gboolean *have_vulkan,
-                              gboolean *have_amd);
+void ctk_sysinfo_add_sections(GtkWidget *page, GtkWidget *vbox,
+                              Display *ctrl_dpy, gboolean *have_vulkan,
+                              gboolean *have_gl, gboolean *have_amd);
 
 void ctk_sysinfo_add_help(GtkTextBuffer *b, GtkTextIter *i,
-                          gboolean have_vulkan, gboolean have_amd);
+                          gboolean have_vulkan, gboolean have_gl,
+                          gboolean have_amd);
 
 G_END_DECLS
 
