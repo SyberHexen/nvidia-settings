@@ -25,6 +25,7 @@
 #include "msg.h"
 #include "version.h"
 #include "wayland-connector.h"
+#include "gpu-probe.h"
 
 #include <dlfcn.h>
 #include <sys/stat.h>
@@ -305,6 +306,12 @@ int main(int argc, char **argv)
 
     systems.n = 0;
     systems.array = NULL;
+
+    /* Internal: the System Information page's GPU probe, run as a child
+     * process before anything else is loaded */
+    if (argc >= 2 && strcmp(argv[1], GPU_PROBE_OPTION) == 0) {
+        return gpu_probe_main(argc, argv);
+    }
 
     nv_set_verbosity(NV_VERBOSITY_DEPRECATED);
 
