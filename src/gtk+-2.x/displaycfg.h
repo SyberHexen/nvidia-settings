@@ -219,6 +219,7 @@ typedef struct _DcOutput {
                                * unless the configuration repeats it */
     DcVrr    vrr;             /* current policy, or DC_VRR_UNSUPPORTED */
     guint    vrr_policies;    /* bit mask of (1 << DcVrr) allowed */
+    gboolean vrr_mode_setting; /* Muffin: the policy is its "vrr-mode" */
     gint     rgb_range;       /* DcRgbRange, 0 if unknown */
     guint    rgb_ranges;      /* bit mask of (1 << DcRgbRange) allowed, 0
                                * if it cannot be set */
